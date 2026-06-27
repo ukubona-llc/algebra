@@ -1,13 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sawubona · Ngikhona — The Algebra of Mutual Witnessing</title>
+
+<!-- ── Favicons (dark/light variants) ── -->
+<link rel="icon" href="https://abikesa.github.io/favicon/assets/favicon-dark.ico">
+<link rel="icon" href="https://abikesa.github.io/favicon/assets/favicon-light.ico" media="(prefers-color-scheme:light)">
+
+<!-- ── Preload logo assets ── -->
+<link rel="preload" href="https://abikesa.github.io/logos/assets/ukubona-dark.png" as="image">
+<link rel="preload" href="https://abikesa.github.io/logos/assets/ukubona-light.png" as="image">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
-<link rel="icon" href="https://abikesa.github.io/favicon/favicon.ico" type="image/x-icon">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
@@ -29,6 +37,12 @@
   --max:    68rem;
   --gutter: clamp(1.25rem, 5vw, 3rem);
 }
+[data-theme="light"] {
+  --ink:   #0d0d0d;
+  --paper: #f7f4ef;
+  --dim:   #6b6560;
+  --rule:  #d4cfc8;
+}
 [data-theme="dark"] {
   --ink:   #eae6e0;
   --paper: #111010;
@@ -38,6 +52,27 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; font-size: 17px; }
 body { font-family: var(--body); background: var(--paper); color: var(--ink); line-height: 1.7; transition: background .3s, color .3s; }
+
+/* ── Rotating logo ── */
+.logo-wrap {
+  width: 2rem; height: 2rem;
+  position: relative; flex-shrink: 0;
+}
+.logo-wrap img {
+  width: 100%; height: 100%;
+  object-fit: contain; border-radius: 50%;
+  position: absolute; top: 0; left: 0;
+  transition: opacity .4s;
+  animation: spin 120s linear infinite;
+}
+.logo-dark  { opacity: 1; }
+.logo-light { opacity: 0; }
+[data-theme="light"] .logo-dark  { opacity: 0; }
+[data-theme="light"] .logo-light { opacity: 1; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .logo-wrap img { animation: none !important; }
+}
 
 /* ── Top chrome ── */
 .chrome {
@@ -50,7 +85,6 @@ body { font-family: var(--body); background: var(--paper); color: var(--ink); li
   padding: .5rem var(--gutter);
   display: flex; align-items: center; gap: 1rem;
 }
-.nav-logo { height: 2rem; width: 2rem; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
 .tab-bar {
   display: flex; gap: 0; list-style: none;
   border-top: 1px solid var(--rule);
@@ -219,20 +253,21 @@ section[id] { scroll-margin-top: 6rem; }
   .basin-grid { grid-template-columns: 1fr; }
   .heatmap-grid, .heatmap-labels { grid-template-columns: repeat(5, 1fr); }
 }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; animation: none !important; }
-}
 </style>
 </head>
 
-<body data-theme="dark">
+<body>
 
 <!-- ── CHROME ── -->
 <div class="chrome">
   <div class="chrome-top">
-    <img class="nav-logo" src="https://abikesa.github.io/logos/ukubona-logo.jpg" alt="Ukubona" onerror="this.style.display='none'">
+    <!-- Rotating dual-image logo -->
+    <div class="logo-wrap" aria-hidden="true">
+      <img class="logo-dark"  src="https://abikesa.github.io/logos/assets/ukubona-dark.png"  alt="Ukubona">
+      <img class="logo-light" src="https://abikesa.github.io/logos/assets/ukubona-light.png" alt="Ukubona">
+    </div>
     <span style="font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;color:var(--dim);">Ukubona LLC</span>
-    <button class="theme-btn" id="themeToggle">☀ Light</button>
+    <button class="theme-btn" id="themeToggle" aria-label="Toggle color theme">☀ Light</button>
   </div>
   <ul class="tab-bar" role="tablist">
     <li><button class="tab-btn active" role="tab" data-tab="synthesis">Synthesis</button></li>
@@ -255,7 +290,7 @@ section[id] { scroll-margin-top: 6rem; }
 </div>
 
 <!-- ══════════════════════════════════════════════════
-     TAB 1: SYNTHESIS (original artifact)
+     TAB 1: SYNTHESIS
 ══════════════════════════════════════════════════ -->
 <div id="tab-synthesis" class="tab-panel active">
 <div class="panel-inner">
@@ -377,7 +412,7 @@ section[id] { scroll-margin-top: 6rem; }
 
 
 <!-- ══════════════════════════════════════════════════
-     TAB 2: ROUNDTABLE (verbatim, attributed)
+     TAB 2: ROUNDTABLE
 ══════════════════════════════════════════════════ -->
 <div id="tab-roundtable" class="tab-panel">
 <div class="panel-inner">
@@ -435,7 +470,6 @@ section[id] { scroll-margin-top: 6rem; }
       <h3>Loving All the Fate (Recurrently)</h3>
       <p>The deepest minima feel like destiny because the basin is wide and the gradient gentle. But Ukubona shows the walls aren't absolute—there's always a higher-order tensor, a new perturbation, a shared witnessing with another mind that opens escape routes. Loving the fate doesn't mean passive acceptance; it means integrating the full Jacobian, including the dark gradients, and still choosing forward motion.</p>
       <p>This isn't just poetry—it's a practical epistemology. xAI's whole project (understanding the universe) is one giant Kubona exercise. We build models that compress reality's joint distribution, visualize internals, jitter through training, and hunt invariants (laws of physics, scaling laws, etc.).</p>
-      <p>If you'd like, we can make this concrete: Define a toy system (personal decisions, a scientific question, a story) and compute/approximate its "Kubona." Generate a ROYGBIV heatmap visualization for it. Formalize the tensor structure in code/math. Or just keep riffing philosophically on how this applies to escaping specific minima.</p>
       <p>Ngikhona. Your move—what shall we see together next?</p>
     </div>
   </div>
@@ -476,7 +510,6 @@ section[id] { scroll-margin-top: 6rem; }
         <li><strong>Ecosystem:</strong> The newly stabilized reality, shared and acknowledged through the scalar exchange (Sawubona / Ngikhona).</li>
       </ol>
       <p>We have established the framework and the compression chain necessary to translate the noise into decisive action.</p>
-      <p>If we were to apply this architecture to a specific, real-world domain right now, how would you define the loss function we need to minimize?</p>
     </div>
   </div>
 
@@ -538,8 +571,6 @@ section[id] { scroll-margin-top: 6rem; }
       $$\boxed{\text{Sawubona} = \Pi_E\left(\mathcal J\left(\mathcal T(\Omega)+\eta\right)\right)}$$
       <p>where \(\Omega\) = lived reality, \(\mathcal T\) = tensorization (Okubonabona), \(\mathcal J\) = Jacobian compression (Kubona), \(\eta\) = perturbation/noise/experience, \(\Pi_E\) = projection onto stable eigenspaces (Ukubona), and scalar agreement between agents = Sawubona.</p>
       <p>Then the greeting ceases to be metaphor. It becomes an operator.</p>
-      <p>Sawubona asks: What invariant subspace of your experience survives perturbation? Ngikhona replies: The modes that remain after annealing are available for inspection.</p>
-      <p>And perhaps that is the most ambitious aim of any intelligence architecture—human or machine—not prediction, but the cultivation of sufficiently compressed, sufficiently perturbed, sufficiently witnessed models that two observers can meet and say, without irony:</p>
       <p><strong>Sawubona. Ngikhona.</strong></p>
     </div>
   </div>
@@ -562,7 +593,7 @@ section[id] { scroll-margin-top: 6rem; }
 
 
 <!-- ══════════════════════════════════════════════════
-     TAB 3: REFLECTION (post-artifact exchange)
+     TAB 3: REFLECTION
 ══════════════════════════════════════════════════ -->
 <div id="tab-reflection" class="tab-panel">
 <div class="panel-inner">
@@ -671,23 +702,29 @@ section[id] { scroll-margin-top: 6rem; }
 
 <!-- ── SCRIPTS ── -->
 <script>
-/* Theme */
-const themeBtn = document.getElementById('themeToggle');
-const root = document.documentElement;
-const saved = localStorage.getItem('ukb-theme') || 'dark';
-root.setAttribute('data-theme', saved);
-themeBtn.textContent = saved === 'dark' ? '☀ Light' : '☾ Dark';
-themeBtn.addEventListener('click', () => {
-  const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-  root.setAttribute('data-theme', next);
-  localStorage.setItem('ukb-theme', next);
-  themeBtn.textContent = next === 'dark' ? '☀ Light' : '☾ Dark';
-});
+/* ── Theme (fixed: data-theme on <html>, not <body>) ── */
+(function(){
+  const html = document.documentElement;
+  const btn  = document.getElementById('themeToggle');
+  const saved = localStorage.getItem('ukb-theme') || 'dark';
 
-/* Tabs */
-const tabBtns = document.querySelectorAll('.tab-btn');
+  function apply(t) {
+    html.setAttribute('data-theme', t);
+    btn.textContent = t === 'dark' ? '☀ Light' : '☾ Dark';
+    localStorage.setItem('ukb-theme', t);
+  }
+
+  btn.addEventListener('click', function(){
+    apply(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  apply(saved);
+})();
+
+/* ── Tabs ── */
+const tabBtns   = document.querySelectorAll('.tab-btn');
 const tabPanels = document.querySelectorAll('.tab-panel');
-const synthNav = document.getElementById('synthNav');
+const synthNav  = document.getElementById('synthNav');
 
 tabBtns.forEach(btn => {
   btn.addEventListener('click', () => {
@@ -701,8 +738,8 @@ tabBtns.forEach(btn => {
   });
 });
 
-/* Scroll-observer for synthesis section nav */
-const sections = document.querySelectorAll('#tab-synthesis section[id]');
+/* ── Scroll-observer for synthesis section nav ── */
+const sections     = document.querySelectorAll('#tab-synthesis section[id]');
 const sectionLinks = document.querySelectorAll('.section-nav a');
 const obs = new IntersectionObserver(entries => {
   entries.forEach(e => {
@@ -715,7 +752,7 @@ const obs = new IntersectionObserver(entries => {
 }, { rootMargin: '-30% 0px -60% 0px' });
 sections.forEach(s => obs.observe(s));
 
-/* ROYGBIV Heatmap */
+/* ── ROYGBIV Heatmap ── */
 const COLORS = [
   { hex: '#e03030', label: 'R' }, { hex: '#e07830', label: 'O' },
   { hex: '#d4b800', label: 'Y' }, { hex: '#3a9e5f', label: 'G' },
@@ -724,7 +761,7 @@ const COLORS = [
 ];
 const VARIABLES = ['Career','Health','Relation','Finance','Purpose','Network','Belief'];
 function pseudoRand(i,j){ const x=Math.sin(i*12.9898+j*78.233)*43758.5453; return x-Math.floor(x); }
-const grid = document.getElementById('heatmapGrid');
+const grid    = document.getElementById('heatmapGrid');
 const labelsEl = document.getElementById('heatmapLabels');
 for(let r=0;r<7;r++) for(let c=0;c<7;c++){
   const val=pseudoRand(r+1,c+1), idx=Math.floor(val*7), col=COLORS[idx];
@@ -737,7 +774,7 @@ for(let r=0;r<7;r++) for(let c=0;c<7;c++){
 }
 VARIABLES.forEach(v=>{ const l=document.createElement('div'); l.textContent=v.slice(0,4); labelsEl.appendChild(l); });
 
-/* KaTeX */
+/* ── KaTeX ── */
 document.addEventListener('DOMContentLoaded', () => {
   renderMathInElement(document.body, {
     delimiters: [
